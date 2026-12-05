@@ -1,4 +1,4 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,6 +11,8 @@ MY_P=${MY_PN}-${PV}
 DESCRIPTION="Frontend for emulators, game engines and media players"
 HOMEPAGE="https://www.retroarch.com/"
 SRC_URI="https://github.com/libretro/${MY_PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+
+S="${WORKDIR}/${MY_P}"
 
 LICENSE="GPL-3+"
 SLOT="0"
@@ -95,15 +97,13 @@ RDEPEND="
 		dev-libs/wayland
 		dev-libs/wayland-protocols
 	)
-	zlib? ( sys-libs/zlib )
+	zlib? ( virtual/zlib:= )
 "
 DEPEND="${RDEPEND}
 	vulkan? ( dev-util/vulkan-headers )
 	virtual/pkgconfig"
 
-S="${WORKDIR}/${MY_P}"
-
-PATCHES="${FILESDIR}/${P}-flac.patch"
+PATCHES=( "${FILESDIR}/${P}-flac.patch" )
 
 src_prepare() {
 	default

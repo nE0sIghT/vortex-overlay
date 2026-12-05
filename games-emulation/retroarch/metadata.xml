@@ -5,10 +5,6 @@
 		<email>ykonotopov@gnome.org</email>
 		<name>Yuri Konotopov</name>
 	</maintainer>
-	<maintainer type="project">
-		<email>proxy-maint@gentoo.org</email>
-		<name>Proxy Maintainers</name>
-	</maintainer>
 	<upstream>
 		<bugs-to>https://github.com/libretro/RetroArch/issues</bugs-to>
 		<remote-id type="github">libretro/RetroArch</remote-id>
@@ -16,7 +12,6 @@
 	<use>
 		<flag name="alsa">Build ALSA audio driver</flag>
 		<flag name="cg">Enable Cg shader support</flag>
-		<flag name="cpu_flags_x86_sse">Enable x86 SSE optimizations (SSE, SSE2)</flag>
 		<flag name="dbus">Enable dbus support</flag>
 		<flag name="egl">Enable EGL context support</flag>
 		<flag name="ffmpeg">Enable FFmpeg support</flag>
