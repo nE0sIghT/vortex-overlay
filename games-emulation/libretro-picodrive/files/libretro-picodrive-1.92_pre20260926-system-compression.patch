@@ -1,0 +1,37 @@
+--- a/Makefile
++++ b/Makefile
+@@ -362,21 +362,10 @@
+ LZMA_OBJS += $(LZMA)/src/Delta.o
+ $(LZMA_OBJS): CFLAGS += -DZ7_ST -Wno-unused
+ 
+-ZSTD = $(CHDR)/deps/zstd-1.5.6/lib
+-ZSTD_OBJS += $(ZSTD)/common/entropy_common.o $(ZSTD)/common/error_private.o
+-ZSTD_OBJS += $(ZSTD)/common/fse_decompress.o $(ZSTD)/common/xxhash.o
+-ZSTD_OBJS += $(ZSTD)/common/zstd_common.o
+-ZSTD_OBJS += $(ZSTD)/decompress/huf_decompress.o
+-ifneq (,$(filter x86%, $(ARCH)))
+-ZSTD_OBJS += $(ZSTD)/decompress/huf_decompress_amd64.o
+-endif
+-ZSTD_OBJS += $(ZSTD)/decompress/zstd_ddict.o
+-ZSTD_OBJS += $(ZSTD)/decompress/zstd_decompress_block.o
+-ZSTD_OBJS += $(ZSTD)/decompress/zstd_decompress.o
+-$(ZSTD_OBJS) $(CHDR_OBJS): CFLAGS += -I$(ZSTD) -Wno-unused
+-
+-OBJS += $(CHDR_OBJS) $(ZSTD_OBJS)
+-OBJS += $(LZMA_OBJS)
++$(CHDR_OBJS): CFLAGS += -Wno-unused
++LDLIBS += -lzstd
++
++OBJS += $(CHDR_OBJS) $(LZMA_OBJS)
+ # ouf... prepend includes to overload headers available in the toolchain
+ CFLAGS := -I$(LZMA)/include -I$(CHDR)/include $(CFLAGS)
+ endif
+@@ -387,6 +376,8 @@
+ 	zlib/deflate.o zlib/crc32.o zlib/adler32.o zlib/zutil.o zlib/compress.o zlib/uncompr.o
+ CFLAGS += -Izlib
+ OBJS += $(ZLIB_OBJS)
++else
++LDLIBS += -lz
+ endif
+ # unzip
+ OBJS += unzip/unzip.o
