@@ -8,17 +8,16 @@ source /lib/gentoo/functions.sh
 
 PACKAGES=(
 	libretro-bsnes
-	libretro-citra
 	libretro-common-overlays
 	libretro-common-shaders
 	libretro-database
 	libretro-desmume
+	libretro-dosbox-pure
 	libretro-flycast
 	libretro-genesis-plus-gx
 	libretro-glsl-shaders
 	libretro-info
 	libretro-mednafen-pcfx
-	libretro-mednafen-psx
 	libretro-mednafen-saturn
 	libretro-mgba
 	libretro-mupen64plus-next
@@ -26,9 +25,11 @@ PACKAGES=(
 	libretro-picodrive
 	libretro-pcsx-rearmed
 	libretro-sameboy
+	libretro-scummvm
 	libretro-slang-shaders
+	libretro-swanstation
 	libretro-vbam
-	libretro-yabause
+	libretro-yabasanshiro
 	retroarch-assets
 	retroarch-joypad-autoconfig
 )
@@ -41,7 +42,19 @@ declare -A REPOS=(
 	[libretro-info]=libretro/libretro-super
 )
 
-ROOT=$(dirname $0)
+declare -A BRANCHES=(
+	[libretro-mupen64plus-next]=refs/heads/develop
+	[libretro-swanstation]=refs/heads/main
+	[libretro-yabasanshiro]=refs/heads/yabasanshiro
+)
+
+# Update these commits together with their submodule pins.
+declare -A MANUAL_BUMPS=(
+	[libretro-flycast]=1
+	[libretro-picodrive]=1
+)
+
+ROOT=$(dirname -- "${BASH_SOURCE[0]}")
 DATE=$(date +%Y%m%d)
 
 function die() {
@@ -51,42 +64,57 @@ function die() {
 
 function update_package() {
 	local PACKAGE_FOLDER="${ROOT}/../games-emulation/${1}"
-	local CURRENT_EBUILD=$(basename $(ls -1 "${PACKAGE_FOLDER}"/*.ebuild | tac | head -n1))
+	if [[ ${MANUAL_BUMPS[$1]} ]]; then
+		einfo "${1}: update the main commit and submodule pins together"
+		return
+	fi
+
+	local CURRENT_EBUILD=$(printf '%s\n' "${PACKAGE_FOLDER}"/*.ebuild | sort -V | tail -n 1)
+	[[ -f ${CURRENT_EBUILD} ]] || die "No ebuilds found for ${1}"
+	if [[ ! ${CURRENT_EBUILD##*/} =~ _(p|pre)[0-9]{8}\.ebuild$ ]]; then
+		einfo "${1}: latest ebuild is a release"
+		return
+	fi
+	local SUFFIX=${BASH_REMATCH[0]} KIND=${BASH_REMATCH[1]}
 
 	local REPO_NAME=${REPOS[$1]}
-	[[ -z "${REPO_NAME}" ]] && REPO_NAME=$(echo $(grep LIBRETRO_REPO_NAME= ${PACKAGE_FOLDER}/${CURRENT_EBUILD}) | awk -F'=' '{ gsub(/"/, "", $2); print $2 }')
+	[[ -z "${REPO_NAME}" ]] && REPO_NAME=$(sed -n 's/^LIBRETRO_REPO_NAME="\([^"]*\)"$/\1/p' "${CURRENT_EBUILD}")
 	[[ -z "${REPO_NAME}" ]] && REPO_NAME="libretro/${1}"
 	REPO_NAME=${REPO_NAME//\$\{PN\}/${1}}
 
-	[[ -z "${REPO_NAME}" ]] && return
+	local EBUILD_COMMIT=$(sed -n 's/^LIBRETRO_COMMIT_SHA="\([a-f0-9]\{40\}\)"$/\1/p' "${CURRENT_EBUILD}")
+	[[ -n ${EBUILD_COMMIT} ]] || die "Missing LIBRETRO_COMMIT_SHA in ${CURRENT_EBUILD}"
 
-	local EBUILD_COMMIT=$(echo $(grep LIBRETRO_COMMIT_SHA= ${PACKAGE_FOLDER}/${CURRENT_EBUILD}) | awk -F'=' '{ gsub(/"/, "", $2); print $2 }')
-	local LATEST_COMMIT=$(echo $(git ls-remote https://github.com/${REPO_NAME} master) | awk -F' ' '{ print $1 }')
-
-	[[ -z "${EBUILD_COMMIT}" || -z "${LATEST_COMMIT}" ]] && return
+	local LATEST_COMMIT
+	LATEST_COMMIT=$(git ls-remote --exit-code "https://github.com/${REPO_NAME}.git" "${BRANCHES[$1]:-HEAD}") ||
+		die "Cannot resolve ${REPO_NAME} ${BRANCHES[$1]:-HEAD}"
+	LATEST_COMMIT=${LATEST_COMMIT%%[[:space:]]*}
+	[[ ${LATEST_COMMIT} =~ ^[a-f0-9]{40}$ ]] || die "Invalid commit from ${REPO_NAME}"
 
 	if [[ "${EBUILD_COMMIT}" != "${LATEST_COMMIT}" ]]; then
 		einfo "${1}: new version available at commit ${LATEST_COMMIT}"
-		local NEW_EBUILD=$(echo ${CURRENT_EBUILD} | sed -e 's#pre[0-9]\{8\}#pre'${DATE}'#g')
+		local NEW_EBUILD="${CURRENT_EBUILD%"${SUFFIX}"}_${KIND}${DATE}.ebuild"
 
-		if [[ "${CURRENT_EBUILD}" == "${NEW_EBUILD}" ]]; then
+		if [[ -e ${NEW_EBUILD} ]]; then
 			ewarn "Skipping upgrade of ${1} because ebuild with current date already exists: '${CURRENT_EBUILD}'"
 			return
 		fi
 
-		cp "${PACKAGE_FOLDER}/${CURRENT_EBUILD}" "${PACKAGE_FOLDER}/${NEW_EBUILD}" || \
-			die "Unable to copy '${PACKAGE_FOLDER}/${CURRENT_EBUILD}' to '${PACKAGE_FOLDER}/${NEW_EBUILD}'"
+		if ! sed "s/^LIBRETRO_COMMIT_SHA=\"${EBUILD_COMMIT}\"$/LIBRETRO_COMMIT_SHA=\"${LATEST_COMMIT}\"/" \
+			"${CURRENT_EBUILD}" > "${NEW_EBUILD}"; then
+			rm -f -- "${NEW_EBUILD}"
+			die "Unable to write '${NEW_EBUILD}'"
+		fi
 
-		sed -i -e "s#${EBUILD_COMMIT}#${LATEST_COMMIT}#g" "${PACKAGE_FOLDER}/${NEW_EBUILD}" || \
-			die "Unable to replace commit '${EBUILD_COMMIT}' to '${LATEST_COMMIT}' in '${PACKAGE_FOLDER}/${NEW_EBUILD}'"
-
-		ebuild "${PACKAGE_FOLDER}/${NEW_EBUILD}" digest || \
-			die "Unable to create digests for '${PACKAGE_FOLDER}/${NEW_EBUILD}'"
+		if ! ebuild "${NEW_EBUILD}" manifest; then
+			rm -- "${NEW_EBUILD}"
+			die "Unable to create Manifest entries for '${NEW_EBUILD}'"
+		fi
 	else
 		einfo "${1} is up to date"
 	fi
 }
 
-for package in ${PACKAGES[@]}; do
-	update_package ${package}
+for package in "${PACKAGES[@]}"; do
+	update_package "${package}"
 done
