@@ -52,6 +52,7 @@ declare -A BRANCHES=(
 declare -A MANUAL_BUMPS=(
 	[libretro-flycast]=1
 	[libretro-picodrive]=1
+	[libretro-scummvm]=1
 )
 
 ROOT=$(dirname -- "${BASH_SOURCE[0]}")
