@@ -1,19 +1,19 @@
-# Copyright 1999-2021 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit autotools desktop
+inherit desktop
 
 LB_LEVELS_V="20160512"
 LB_THEMES_V="20160512"
 
 DESCRIPTION="Breakout clone written with the SDL library"
-HOMEPAGE="http://lgames.sourceforge.net/LBreakoutHD/"
+HOMEPAGE="https://lgames.sourceforge.io/LBreakoutHD/"
 SRC_URI="
 	https://downloads.sourceforge.net/lgames/${P}.tar.gz
 	https://downloads.sourceforge.net/lgames/add-ons/lbreakout2/lbreakout2-levelsets-${LB_LEVELS_V}.tar.gz
-	themes? ( https://downloads.sourceforge.net/lgames/add-ons/lbreakout2/lbreakout2-themes-${LB_LEVELS_V}.tar.gz )"
+	themes? ( https://downloads.sourceforge.net/lgames/add-ons/lbreakout2/lbreakout2-themes-${LB_THEMES_V}.tar.gz )"
 
 LICENSE="GPL-2+"
 SLOT="0"
@@ -26,12 +26,11 @@ RDEPEND="
 	media-libs/libsdl2[joystick,sound,video]
 	media-libs/sdl2-image
 	media-libs/sdl2-mixer
-	media-libs/sdl2-net
 	media-libs/sdl2-ttf
 	nls? ( virtual/libintl )"
 DEPEND="
 	${RDEPEND}
-	sys-libs/zlib"
+	virtual/zlib:="
 BDEPEND="
 	nls? ( sys-devel/gettext )
 	themes? ( app-arch/unzip )"
