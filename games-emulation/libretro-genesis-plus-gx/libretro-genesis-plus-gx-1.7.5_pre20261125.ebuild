@@ -1,10 +1,10 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/Genesis-Plus-GX"
-LIBRETRO_COMMIT_SHA="a69c81e44a3a25e5a9254a18652eae2dad875003"
+LIBRETRO_COMMIT_SHA="51348f65738b0c75f4b8b4488fbc67645e3769af"
 
 inherit libretro-core
 

@@ -1,10 +1,10 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/beetle-pcfx-libretro"
-LIBRETRO_COMMIT_SHA="dd04cef9355286488a1d78ff18c4c848a1575540"
+LIBRETRO_COMMIT_SHA="c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff"
 
 inherit libretro-core
 

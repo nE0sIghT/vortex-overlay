@@ -5,10 +5,6 @@
 		<email>ykonotopov@gnome.org</email>
 		<name>Yuri Konotopov</name>
 	</maintainer>
-	<maintainer type="project">
-		<email>proxy-maint@gentoo.org</email>
-		<name>Proxy Maintainers</name>
-	</maintainer>
 	<upstream>
 		<remote-id type="github">libretro/SameBoy</remote-id>
 	</upstream>

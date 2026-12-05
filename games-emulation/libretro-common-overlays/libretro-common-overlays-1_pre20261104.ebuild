@@ -1,9 +1,9 @@
-# Copyright 1999-2021 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-LIBRETRO_COMMIT_SHA="0af6d600ee50eb764a9012df1155745c25142399"
+LIBRETRO_COMMIT_SHA="8cc97a529fc642ec9e40e2c2f7e7e5c53ea88428"
 
 inherit vcs-snapshot
 

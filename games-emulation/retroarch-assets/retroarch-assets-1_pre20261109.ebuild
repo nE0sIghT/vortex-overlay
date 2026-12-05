@@ -1,4 +1,4 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -6,9 +6,9 @@ EAPI=8
 inherit vcs-snapshot
 
 LIBRETRO_REPO_NAME="libretro/${PN}"
-LIBRETRO_COMMIT_SHA="fb39cdde6dfaea2c98218d28c71b14afc632fa03"
+LIBRETRO_COMMIT_SHA="8c918e2872482139273374ef4cc6c7aff34d7585"
 
-DESCRIPTION="Assets needed for RetroArch. Also contains the official branding."
+DESCRIPTION="Frontend assets and official branding for RetroArch"
 HOMEPAGE="https://github.com/libretro/retroarch-assets"
 SRC_URI="https://github.com/${LIBRETRO_REPO_NAME}/archive/${LIBRETRO_COMMIT_SHA}.tar.gz -> ${P}.tar.gz"
 
