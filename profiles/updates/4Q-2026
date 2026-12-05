@@ -1,0 +1,2 @@
+move games-strategy/fheroes2 games-engines/fheroes2
+move sys-kernel/nct6687d sys-power/nct6687d

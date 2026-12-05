@@ -10,10 +10,6 @@ games-simulation/vegastrike:gtk - Uses x11-libs/gtk+ allowing graphical configur
 games-simulation/vegastrike:mesher - Builds the Vega Strike mesh tool. Presumably used by starship designers for converting 3D models. Optional.
 games-simulation/vegastrike:server - Builds the Vega Strike server. Optional.
 games-simulation/vegastrike:threads - Enables preliminary support for SMP configuration. Most probably doesn't have any effect at the moment.
-games-strategy/s25rttr:glfw - Build glfw video plugin
-games-strategy/vcmi:editor - Enable compilation of map editor
-games-strategy/vcmi:erm - Enable compilation of ERM scripting module
-games-strategy/vcmi:launcher - Enable compilation of launcher
 mail-filter/opendkim:ldap - Enable openldap as a dataset facilitator or keys, determining domains to sign for, and any other dataset that opendkim supports.
 mail-filter/opendkim:lmdb - Add support for using dev-db/lmdb
 mail-filter/opendkim:lua - Enables control over signature verification, filtering and policy to be controlled by user defined lua scripts.
