@@ -1,14 +1,16 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 LIBRETRO_REPO_NAME="libretro/yabause"
-LIBRETRO_COMMIT_SHA="f448097b69a6037246a08e9dc09eabaa420d7893"
+LIBRETRO_COMMIT_SHA="10f50efbbfed745757ce20d34ced7c80f06c68dd"
 
 inherit libretro-core
 
 DESCRIPTION="Sega Saturn Emulated Hardware"
+
+S="${S}/yabause/src/libretro"
 
 LICENSE="GPL-2"
 SLOT="0"
@@ -24,5 +26,3 @@ RDEPEND="
 	x11-libs/libxcb
 "
 DEPEND="${RDEPEND}"
-
-S="${S}/yabause/src/libretro"
