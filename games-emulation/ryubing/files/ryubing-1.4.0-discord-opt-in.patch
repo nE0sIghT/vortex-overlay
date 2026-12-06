@@ -1,0 +1,11 @@
+--- a/src/Ryujinx/Systems/Configuration/ConfigurationState.cs
++++ b/src/Ryujinx/Systems/Configuration/ConfigurationState.cs
+@@ -193,7 +193,7 @@
+             System.SystemTimeOffset.Value = 0;
+             System.UseInputGlobalConfig.Value = false;
+             System.EnableDockedMode.Value = true;
+-            EnableDiscordIntegration.Value = true;
++            EnableDiscordIntegration.Value = false;
+             UpdateCheckerType.Value = UpdaterType.PromptAtStartup;
+             FocusLostActionType.Value = FocusLostType.DoNothing;
+             ShowConfirmExit.Value = true;
